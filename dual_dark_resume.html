@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dual Dark Resume</title>
+
+<style>
+
+/* =====================================================
+   WAVE DARK RESUME
+   Screenshot Inspired Exact Working Template
+   Mail PDF Safe
+===================================================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+html,body{
+margin:0;
+padding:0;
+background:#111111;
+}
+
+body{
+padding:20px;
+}
+
+/* Main Page */
+.resume{
+width:210mm;
+min-height:297mm;
+margin:0 auto;
+background:#000000;
+color:#ffffff;
+box-shadow:0 18px 40px rgba(0,0,0,0.30);
+overflow:hidden;
+}
+
+/* Safe text */
+p,h1,h2,h3,h4,div,span,li{
+word-wrap:break-word;
+overflow-wrap:break-word;
+}
+
+/* ======================================
+   TOP HEADER
+====================================== */
+.header{
+height:190px;
+background:#000000;
+position:relative;
+overflow:hidden;
+border-bottom:2px solid #00bfff;
+}
+
+/* Decorative Waves */
+.wave1,
+.wave2,
+.wave3{
+position:absolute;
+width:120%;
+height:130px;
+left:-10%;
+border-radius:50%;
+border:1px solid rgba(0,191,255,0.25);
+}
+
+.wave1{
+top:18px;
+transform:rotate(-8deg);
+}
+
+.wave2{
+top:52px;
+border-color:rgba(0,255,180,0.22);
+transform:rotate(7deg);
+}
+
+.wave3{
+top:86px;
+border-color:rgba(0,191,255,0.18);
+transform:rotate(-5deg);
+}
+
+/* Header content */
+.head-table{
+width:100%;
+height:100%;
+border-collapse:collapse;
+table-layout:fixed;
+position:relative;
+z-index:5;
+}
+
+.photo-box{
+width:145px;
+padding-left:26px;
+vertical-align:middle;
+}
+
+.photo{
+width:110px;
+height:110px;
+border-radius:50%;
+background:#ffffff;
+border:5px solid #00bfff;
+text-align:center;
+line-height:100px;
+font-size:50px;
+color:#111111;
+font-weight:700;
+}
+
+.name-box{
+vertical-align:middle;
+padding-left:10px;
+}
+
+.name-box h1{
+font-size:34px;
+font-weight:700;
+line-height:1.1;
+margin-bottom:8px;
+}
+
+.name-box p{
+font-size:14px;
+letter-spacing:4px;
+color:#9cecff;
+text-transform:uppercase;
+}
+
+/* ======================================
+   CONTENT
+====================================== */
+.main{
+padding:26px 24px;
+}
+
+.layout{
+width:100%;
+border-collapse:collapse;
+table-layout:fixed;
+}
+
+.left{
+width:34%;
+vertical-align:top;
+padding-right:16px;
+}
+
+.center{
+width:33%;
+vertical-align:top;
+padding-left:8px;
+padding-right:8px;
+}
+
+.right{
+width:33%;
+vertical-align:top;
+padding-left:16px;
+}
+
+/* Section */
+.section{
+margin-bottom:24px;
+page-break-inside:avoid;
+}
+
+.section h2{
+font-size:20px;
+color:#ffffff;
+margin-bottom:10px;
+padding-bottom:5px;
+border-bottom:2px solid #00bfff;
+line-height:1.3;
+}
+
+.section p,
+.section li{
+font-size:13px;
+line-height:1.7;
+color:#d7d7d7;
+margin-bottom:6px;
+}
+
+ul{
+padding-left:18px;
+}
+
+/* Timeline */
+.timeline{
+padding-left:14px;
+border-left:3px solid #00bfff;
+}
+
+.timeline-item{
+margin-bottom:16px;
+}
+
+.year{
+font-size:16px;
+font-weight:700;
+color:#00bfff;
+margin-bottom:4px;
+}
+
+/* Dots */
+.skill{
+margin-bottom:12px;
+}
+
+.skill-name{
+font-size:13px;
+margin-bottom:5px;
+}
+
+.dots{
+font-size:0;
+}
+
+.dot{
+display:inline-block;
+width:9px;
+height:9px;
+border-radius:50%;
+background:#555555;
+margin-right:4px;
+}
+
+.active{
+background:#00bfff;
+}
+
+/* Software Circles */
+.circle-row{
+font-size:0;
+}
+
+.circle{
+display:inline-block;
+width:58px;
+height:58px;
+border-radius:50%;
+border:6px solid #00bfff;
+background:#ffffff;
+margin:0 10px 10px 0;
+vertical-align:top;
+}
+
+/* Buttons */
+.actions{
+text-align:center;
+padding:0 0 28px;
+background:#000000;
+}
+
+button{
+padding:12px 22px;
+margin:5px;
+border:none;
+background:#00bfff;
+color:#111111;
+font-size:14px;
+font-weight:700;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#00a6df;
+}
+
+/* Print */
+@media print{
+
+.actions{
+display:none !important;
+}
+
+html,body{
+padding:0;
+margin:0;
+background:#ffffff;
+}
+
+.resume{
+width:210mm;
+min-height:auto;
+margin:0 auto;
+box-shadow:none;
+}
+
+.section,
+.timeline-item{
+page-break-inside:avoid;
+}
+.section,
+.job{
+page-break-inside:avoid;
+}
+
+}
+
+.cover-letter{
+margin-top:30px;
+border-top:2px solid #efeaea;
+padding-top:15px;
+}
+
+.cover-letter p{
+font-size:14px;
+line-height:1.6;
+margin-bottom:10px;
+color:#f3eeee;
+text-align:justify;
+}
+@media print {
+  .page-break {
+    page-break-before: always;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="resume" id="resume-content">
+
+<!-- Header -->
+<div class="header">
+
+<div class="wave1"></div>
+<div class="wave2"></div>
+<div class="wave3"></div>
+
+<table class="head-table">
+<tr>
+
+<td class="photo-box">
+<div class="photo">👤</div>
+</td>
+
+<td class="name-box">
+<h1>{{ data.name }}</h1>
+<p>{{ data.title }}</p>
+</td>
+
+</tr>
+</table>
+
+</div>
+
+<!-- Main -->
+<div class="main">
+
+<table class="layout">
+<tr>
+
+<!-- LEFT -->
+<td class="left">
+
+<div class="section">
+<h2>About Me</h2>
+<p>{{ data.about }}</p>
+</div>
+
+<div class="section">
+<h2>Hobbies & Interests</h2>
+<p>Reading Books</p>
+<p>Travelling</p>
+<p>Music</p>
+<p>Fitness</p>
+</div>
+
+</td>
+
+<!-- CENTER -->
+<td class="center">
+
+<div class="section">
+<h2>Work Experience</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<div class="year">2025</div>
+<p>{{ data.experience }}</p>
+</div>
+
+<div class="timeline-item">
+<div class="year">2023</div>
+<p>Internship Experience</p>
+</div>
+
+<div class="timeline-item">
+<div class="year">2021</div>
+<p>Freelance Projects</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+<h2>Language Skills</h2>
+
+<div class="skill">
+<div class="skill-name">English</div>
+<div class="dots">
+<span class="dot active"></span>
+<span class="dot active"></span>
+<span class="dot active"></span>
+<span class="dot active"></span>
+<span class="dot"></span>
+</div>
+</div>
+
+<div class="skill">
+<div class="skill-name">Hindi</div>
+<div class="dots">
+<span class="dot active"></span>
+<span class="dot active"></span>
+<span class="dot active"></span>
+<span class="dot active"></span>
+<span class="dot active"></span>
+</div>
+</div>
+
+</div>
+
+<div class="section">
+<h2>Software</h2>
+
+<div class="circle-row">
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+</div>
+
+</div>
+
+</td>
+
+<!-- RIGHT -->
+<td class="right">
+
+<div class="section">
+<h2>Personal</h2>
+<p>{{ data.personal }}</p>
+<p>{{ data.email }}</p>
+<p>{{ data.phone }}</p>
+</div>
+
+<div class="section">
+<h2>References</h2>
+<p>{{ data.references }}</p>
+</div>
+
+<div class="section">
+<h2>My Specialities</h2>
+<p>{{ data.skills }}</p>
+</div>
+
+<div class="section">
+<h2>Education</h2>
+<p>{{ data.education }}</p>
+</div>
+
+</td>
+
+</tr>
+</table>
+<!-- Declaration -->
+<div class="section">
+
+<h2>Declaration</h2>
+
+<p>
+I hereby declare that the above information is true and correct...
+</p>
+
+</div>
+
+<!-- PAGE BREAK -->
+<div class="page-break"></div>
+
+<div class="section cover-letter">
+
+<h2>Cover Letter</h2>
+
+<p><b>Dear Hiring Manager,</b></p>
+
+<p>
+I am writing to express my interest in an opportunity within your esteemed organization. 
+I am a motivated and dedicated fresher with a strong academic background and a passion 
+for learning and professional growth.
+</p>
+
+<p>
+During my academic journey, I have developed key skills such as problem-solving, teamwork, 
+communication, and adaptability. I have also worked on projects and practical assignments 
+that helped me understand real-world applications of my field.
+</p>
+
+<p>
+I am a quick learner and always eager to take on new challenges. I believe my positive attitude, 
+strong work ethic, and willingness to learn will allow me to contribute effectively to your team.
+</p>
+
+<p>
+I am looking forward to an opportunity where I can enhance my skills and grow while adding value 
+to the organization.
+</p>
+
+<p>
+Thank you for your time and consideration. I would welcome the opportunity to discuss how I can 
+contribute to your organization.
+</p>
+
+<p style="margin-top:15px;">
+Sincerely,<br>
+<b>{{ data.name }}</b>
+</p>
+
+</div>
+</div>
+
+<!-- Buttons -->
+<div class="actions">
+<button onclick="window.print()">Print</button>
+<button onclick="window.print()">Download PDF</button>
+
+
+</body>
+</html>

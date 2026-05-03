@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Resume Builder</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+min-height:100vh;
+padding:25px;
+}
+
+/* Layout */
+.main-layout{
+display:flex;
+gap:25px;
+align-items:flex-start;
+}
+
+/* Left Form */
+.container{
+width:50%;
+background:rgba(255,255,255,0.16);
+backdrop-filter:blur(14px);
+padding:30px;
+border-radius:22px;
+box-shadow:0 12px 30px rgba(0,0,0,0.18);
+}
+
+h2{
+text-align:center;
+color:white;
+margin-bottom:22px;
+font-size:28px;
+}
+
+h3{
+color:white;
+margin-top:8px;
+margin-bottom:8px;
+font-size:18px;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+input,textarea,select{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+outline:none;
+font-size:14px;
+}
+
+textarea{
+grid-column:span 2;
+height:95px;
+resize:none;
+}
+
+button{
+padding:13px;
+border:none;
+border-radius:10px;
+background:#111;
+color:white;
+cursor:pointer;
+font-weight:600;
+font-size:15px;
+}
+
+button:hover{
+background:#000;
+}
+
+/* Skill blocks */
+.skill-block{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-bottom:10px;
+grid-column:span 2;
+}
+
+/* Template Cards */
+.template-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+grid-column:span 2;
+}
+
+.template-card input{
+display:none;
+}
+
+.card-box{
+background:rgba(255,255,255,0.12);
+padding:15px;
+border-radius:14px;
+cursor:pointer;
+border:2px solid transparent;
+transition:0.3s;
+height:100%;
+}
+
+.card-box h4{
+color:white;
+margin-bottom:6px;
+}
+
+.card-box p{
+color:#eef;
+font-size:13px;
+line-height:1.5;
+}
+
+.template-card:hover .card-box{
+transform:translateY(-2px);
+}
+
+.template-card input:checked + .card-box{
+border-color:#ffd700;
+box-shadow:0 0 14px rgba(255,215,0,0.45);
+}
+
+/* Right Preview */
+.preview-panel{
+width:50%;
+position:sticky;
+top:20px;
+}
+
+
+.top-header{
+text-align:center;
+border-bottom:2px solid #ddd;
+padding-bottom:14px;
+margin-bottom:20px;
+}
+
+.top-header h1{
+font-size:30px;
+color:#111;
+}
+
+.top-header p{
+font-size:14px;
+color:#555;
+margin-top:4px;
+word-break:break-word;
+}
+
+.resume-section{
+margin-bottom:18px;
+}
+
+.resume-section h3{
+font-size:18px;
+color:#007bff;
+border-bottom:1px solid #ddd;
+padding-bottom:5px;
+margin-bottom:10px;
+}
+
+.resume-section p{
+font-size:14px;
+line-height:1.6;
+color:#444;
+margin:5px 0;
+word-break:break-word;
+}
+
+.skills-preview{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+}
+
+.skill-tag{
+background:#eef4ff;
+padding:6px 10px;
+border-radius:18px;
+font-size:13px;
+color:#0d47a1;
+}
+
+/* Responsive */
+@media(max-width:950px){
+
+.main-layout{
+flex-direction:column;
+}
+
+.container,
+.preview-panel{
+width:100%;
+}
+
+.preview-panel{
+position:static;
+}
+
+.form-grid{
+grid-template-columns:1fr;
+}
+
+textarea{
+grid-column:span 1;
+}
+
+.skill-block{
+grid-template-columns:1fr;
+grid-column:span 1;
+}
+
+.template-grid{
+grid-template-columns:1fr;
+grid-column:span 1;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main-layout">
+
+<!-- LEFT FORM -->
+<div class="container">
+
+<h2>🚀 Premium Resume Builder</h2>
+
+<form action="/generate" method="POST">
+
+<div class="form-grid">
+
+<!-- Basic -->
+<input type="text" name="name" id="name" placeholder="Full Name" required>
+<input type="email" name="email" id="email" placeholder="Email" required>
+
+<input type="text" name="phone" id="phone" placeholder="Phone Number">
+<input type="text" name="linkedin" id="linkedin" placeholder="LinkedIn URL">
+
+<input type="text" name="github" id="github" placeholder="GitHub URL">
+
+<div></div>
+
+<!-- Education -->
+<h3>🎓 Education</h3>
+<div></div>
+
+<input type="text" name="degree" id="degree" placeholder="Graduation Degree">
+<input type="text" name="college" id="college" placeholder="Graduation College">
+
+<input type="text" name="year" id="year" placeholder="Graduation Year">
+<input type="text" name="cgpa" id="cgpa" placeholder="CGPA">
+
+<input type="text" name="college12_name" id="college12_name" placeholder="12th College Name">
+<input type="text" name="college12_year" id="college12_year" placeholder="12th Passing Year">
+
+<input type="text" name="college12_percent" id="college12_percent" placeholder="12th Percentage">
+<input type="text" name="school_name" id="school_name" placeholder="10th School Name">
+
+<input type="text" name="school_year" id="school_year" placeholder="10th Passing Year">
+<input type="text" name="school_percent" id="school_percent" placeholder="10th Percentage">
+
+<textarea name="education_desc" placeholder="Education Details"></textarea>
+
+<!-- Skills -->
+<h3>💡 Skills</h3>
+<div></div>
+
+<div id="skills-container" class="skill-block">
+<input type="text" name="skills_name[]" placeholder="Skill">
+<select name="skills_level[]">
+<option value="">Skill Level</option>
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Expert</option>
+</select>
+</div>
+
+<button type="button" onclick="addSkill()">➕ Add Skill</button>
+<div></div>
+
+<input type="text" name="tools" id="tools" placeholder="Tools">
+<input type="text" name="frameworks" placeholder="Frameworks">
+
+<input type="text" name="languages" placeholder="Languages">
+<input type="text" name="certifications" placeholder="Certifications">
+
+<!-- Experience -->
+<h3>💼 Experience</h3>
+<div></div>
+
+<input type="text" name="job_role[]" placeholder="Job Role">
+<input type="text" name="company[]" placeholder="Company Name">
+<input type="text" name="duration[]" placeholder="2022 - 2024">
+<textarea name="responsibilities[]" placeholder="Responsibilities"></textarea>
+<textarea name="achievements[]" placeholder="Achievements"></textarea>
+
+<!-- Projects -->
+<h3>🚀 Projects</h3>
+<div></div>
+
+<textarea name="projects" id="projects" placeholder="Projects"></textarea>
+
+<!-- Template -->
+<h3>🎨 Select Template</h3>
+<div></div>
+
+<div class="template-grid">
+
+<label class="template-card">
+<input type="radio" name="template" value="simple" required>
+<div class="card-box">
+<h4>Simple</h4>
+<p>Student / ATS Friendly</p>
+</div>
+</label>
+
+<label class="template-card">
+<input type="radio" name="template" value="professional">
+<div class="card-box">
+<h4>Professional</h4>
+<p>Corporate Blue Style</p>
+</div>
+</label>
+
+<label class="template-card">
+<input type="radio" name="template" value="premium">
+<div class="card-box">
+<h4>Premium</h4>
+<p>Luxury Black Gold</p>
+</div>
+</label>
+
+<label class="template-card">
+<input type="radio" name="template" value="ats">
+<div class="card-box">
+<h4>ATS</h4>
+<p>Job Portal Friendly</p>
+</div>
+</label>
+
+<label class="template-card">
+<input type="radio" name="template" value="creative">
+<div class="card-box">
+<h4>Creative</h4>
+<p>Modern Designer Style</p>
+</div>
+</label>
+
+<label class="template-card">
+
+<input type="radio" name="template" value="developer">
+
+<div class="card-box">
+<h4>Developer</h4>
+<p>Software Engineer Style</p>
+</div>
+
+</label>
+
+<label class="template-card">
+
+<input type="radio" name="template" value="executive">
+
+<div class="card-box">
+<h4>Executive</h4>
+<p>Senior Management Style</p>
+</div>
+
+</label>
+
+<label class="template-card">
+
+<input type="radio" name="template" value="dark">
+
+<div class="card-box">
+<h4>Dark Theme</h4>
+<p>Premium Black & Gold Style</p>
+</div>
+
+</label>
+
+<label class="template-card">
+
+<input type="radio" name="template" value="dual_dark">
+
+<div class="card-box">
+<h4>Dual Dark Theme</h4>
+<p>Premium Navy Gold Infographic Style</p>
+</div>
+
+</label>
+
+<label class="template-card">
+<input type="radio" name="template" value="minimal">
+
+<div class="card-box">
+<h4>Minimal</h4>
+<p>Clean White Elegant Design</p>
+</div>
+
+</label>
+
+</div>
+
+<button type="submit">Generate Resume</button>
+<div></div>
+
+</div>
+</form>
+
+</div>
+
+<!-- RIGHT PREVIEW (NEW) -->
+<div class="preview-panel">
+
+    <iframe id="previewFrame"
+        style="width:100%; height:900px; border:none; background:white; border-radius:10px;">
+    </iframe>
+
+</div>
+<script>
+
+const form = document.querySelector("form");
+
+form.addEventListener("input", updatePreview);
+
+window.onload = updatePreview;
+
+function updatePreview() {
+
+    const formData = new FormData(form);
+
+    fetch("/preview", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.text())
+    .then(html => {
+        document.getElementById("previewFrame").srcdoc = html;
+    });
+}
+
+</script>
+
+<script>
+
+function addSkill(){
+const container=document.getElementById("skills-container");
+
+const div=document.createElement("div");
+div.className="skill-block";
+div.innerHTML=`
+<input type="text" name="skills_name[]" placeholder="Skill">
+<select name="skills_level[]">
+<option value="">Skill Level</option>
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Expert</option>
+</select>
+`;
+
+container.parentNode.insertBefore(div,container.nextSibling);
+}
+
+</script>
+
+</body>
+</html>

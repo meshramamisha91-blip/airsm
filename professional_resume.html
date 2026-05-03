@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Resume</title>
+
+<style>
+
+/* =====================================================
+   PROFESSIONAL RESUME - FINAL SAFE VERSION
+   Exact Design Preserved + Mail PDF Safe
+===================================================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+html,body{
+margin:0;
+padding:0;
+background:#d9dee6;
+}
+
+body{
+padding:20px;
+}
+
+/* Main Page */
+.resume{
+width:210mm;
+min-height:297mm;
+margin:0 auto;
+background:#ffffff;
+box-shadow:0 15px 30px rgba(0,0,0,.15);
+overflow:hidden;
+}
+
+/* Safe Text */
+p,h1,h2,h3,h4,div,span,li{
+word-wrap:break-word;
+overflow-wrap:break-word;
+}
+
+/* HEADER */
+.header{
+background:#7d99d2;
+padding:34px;
+color:#ffffff;
+}
+
+.header-table{
+width:100%;
+border-collapse:collapse;
+table-layout:fixed;
+}
+
+.header-left{
+width:58%;
+vertical-align:top;
+padding-right:15px;
+}
+
+.header-right{
+width:42%;
+vertical-align:top;
+text-align:right;
+}
+
+.header-left h1{
+font-size:38px;
+line-height:1.15;
+margin-bottom:10px;
+font-weight:700;
+}
+
+.header-left p{
+font-size:20px;
+line-height:1.4;
+}
+
+.header-right p{
+font-size:14px;
+line-height:1.7;
+margin-bottom:2px;
+}
+
+/* BODY */
+.content{
+padding:34px;
+}
+
+.content-table{
+width:100%;
+border-collapse:collapse;
+table-layout:fixed;
+}
+
+.left{
+width:60%;
+vertical-align:top;
+padding-right:22px;
+}
+
+.right{
+width:40%;
+vertical-align:top;
+padding-left:22px;
+}
+
+/* Section */
+.section{
+margin-bottom:30px;
+page-break-inside:avoid;
+}
+
+.section h2{
+font-size:22px;
+color:#6d93d6;
+margin-bottom:12px;
+padding-bottom:6px;
+border-bottom:2px solid #6d93d6;
+text-transform:uppercase;
+line-height:1.4;
+}
+
+.section p,
+.section li{
+font-size:14px;
+line-height:1.75;
+color:#333333;
+}
+
+ul{
+padding-left:18px;
+margin-top:6px;
+}
+
+/* Experience */
+.timeline{
+margin-bottom:22px;
+page-break-inside:avoid;
+}
+
+.timeline h3{
+font-size:17px;
+color:#000000;
+margin-bottom:5px;
+font-weight:700;
+}
+
+.timeline h4{
+font-size:14px;
+color:#6d93d6;
+margin-bottom:8px;
+font-weight:700;
+line-height:1.5;
+}
+
+/* Right blocks */
+.info-box{
+margin-bottom:18px;
+page-break-inside:avoid;
+}
+
+.info-box b{
+display:block;
+color:#000000;
+margin-bottom:5px;
+font-size:15px;
+}
+
+.skill{
+margin-bottom:14px;
+}
+
+.skill-name{
+font-size:14px;
+margin-bottom:5px;
+color:#333333;
+}
+
+.bar{
+height:8px;
+background:#e4e4e4;
+border-radius:20px;
+overflow:hidden;
+}
+
+.fill{
+height:100%;
+background:#6d93d6;
+}
+
+/* Buttons */
+.actions{
+text-align:center;
+padding:24px;
+}
+
+button{
+padding:12px 22px;
+margin:5px;
+border:none;
+background:#111111;
+color:#ffffff;
+font-size:14px;
+font-weight:700;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#333333;
+}
+
+/* Print */
+@media print{
+
+.actions{
+display:none !important;
+}
+
+html,body{
+padding:0;
+margin:0;
+background:#ffffff;
+}
+
+.resume{
+width:210mm;
+min-height:auto;
+margin:0 auto;
+box-shadow:none;
+}
+
+.section,
+.timeline,
+.info-box{
+page-break-inside:avoid;
+}
+
+.section,
+.job{
+page-break-inside:avoid;
+}
+
+}
+
+.cover-letter{
+margin-top:30px;
+border-top:2px solid #ccc;
+padding-top:15px;
+}
+
+.cover-letter p{
+font-size:14px;
+line-height:1.6;
+margin-bottom:10px;
+color:#222;
+text-align:justify;
+}
+@media print {
+  .page-break {
+    page-break-before: always;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="resume" id="resume-content">
+
+<!-- HEADER -->
+<div class="header">
+
+<table class="header-table">
+<tr>
+
+<td class="header-left">
+
+<h1>{{ data.name }}</h1>
+<p>Professional Title</p>
+
+</td>
+
+<td class="header-right">
+
+{% if data.phone %}
+<p>{{ data.phone }}</p>
+{% endif %}
+
+{% if data.email %}
+<p>{{ data.email }}</p>
+{% endif %}
+
+{% if data.linkedin %}
+<p>{{ data.linkedin }}</p>
+{% endif %}
+
+{% if data.github %}
+<p>{{ data.github }}</p>
+{% endif %}
+
+</td>
+
+</tr>
+</table>
+
+</div>
+
+<!-- BODY -->
+<div class="content">
+
+<table class="content-table">
+<tr>
+
+<!-- LEFT -->
+<td class="left">
+
+<div class="section">
+
+<h2>Profile</h2>
+
+<p>
+Dedicated and result-driven professional with strong communication,
+leadership and problem-solving skills. Focused on delivering
+quality performance and organizational growth.
+</p>
+
+</div>
+
+{% if experiences %}
+<div class="section">
+
+<h2>Work Experience</h2>
+
+{% for exp in experiences %}
+<div class="timeline">
+
+<h3>{{ exp.role }}</h3>
+
+<h4>
+{{ exp.company }}
+{% if exp.duration %} | {{ exp.duration }}{% endif %}
+</h4>
+
+<ul>
+
+{% if exp.responsibilities %}
+<li>{{ exp.responsibilities }}</li>
+{% endif %}
+
+{% if exp.achievements %}
+<li>{{ exp.achievements }}</li>
+{% endif %}
+
+</ul>
+
+</div>
+{% endfor %}
+
+</div>
+{% endif %}
+
+{% if data.projects %}
+<div class="section">
+
+<h2>Projects</h2>
+
+<p>{{ data.projects }}</p>
+
+</div>
+{% endif %}
+
+</td>
+
+<!-- RIGHT -->
+<td class="right">
+
+<div class="section">
+
+<h2>Education</h2>
+
+{% if data.degree %}
+<div class="info-box">
+<b>{{ data.degree }}</b>
+<p>{{ data.college }}</p>
+<p>{{ data.year }}</p>
+{% if data.cgpa %}
+<p>CGPA: {{ data.cgpa }}</p>
+{% endif %}
+</div>
+{% endif %}
+
+{% if data.college12_name %}
+<div class="info-box">
+<b>Higher Secondary</b>
+<p>{{ data.college12_name }}</p>
+<p>{{ data.college12_year }}</p>
+{% if data.college12_percent %}
+<p>{{ data.college12_percent }}%</p>
+{% endif %}
+</div>
+{% endif %}
+
+{% if data.school_name %}
+<div class="info-box">
+<b>Secondary</b>
+<p>{{ data.school_name }}</p>
+<p>{{ data.school_year }}</p>
+{% if data.school_percent %}
+<p>{{ data.school_percent }}%</p>
+{% endif %}
+</div>
+{% endif %}
+
+</div>
+
+<div class="section">
+
+<h2>Skills</h2>
+
+{% for skill in skills %}
+<div class="skill">
+<div class="skill-name">{{ skill.name }}</div>
+<div class="bar"><div class="fill" style="width:88%;"></div></div>
+</div>
+{% endfor %}
+
+{% if tools %}
+<div class="skill">
+<div class="skill-name">{{ tools }}</div>
+<div class="bar"><div class="fill" style="width:82%;"></div></div>
+</div>
+{% endif %}
+
+{% if frameworks %}
+<div class="skill">
+<div class="skill-name">{{ frameworks }}</div>
+<div class="bar"><div class="fill" style="width:78%;"></div></div>
+</div>
+{% endif %}
+
+{% if languages %}
+<div class="skill">
+<div class="skill-name">{{ languages }}</div>
+<div class="bar"><div class="fill" style="width:75%;"></div></div>
+</div>
+{% endif %}
+
+</div>
+
+{% if certifications %}
+<div class="section">
+
+<h2>Certifications</h2>
+
+<p>{{ certifications }}</p>
+
+</div>
+{% endif %}
+
+</td>
+
+</tr>
+</table>
+<!-- Declaration -->
+<div class="section">
+
+<h2>Declaration</h2>
+
+<p>
+I hereby declare that the above information is true and correct...
+</p>
+
+</div>
+
+<!-- PAGE BREAK -->
+<div class="page-break"></div>
+
+<div class="section cover-letter">
+
+<h2>Cover Letter</h2>
+
+<p><b>Dear Hiring Manager,</b></p>
+
+<p>
+I am writing to express my interest in an opportunity within your esteemed organization. 
+I am a motivated and dedicated fresher with a strong academic background and a passion 
+for learning and professional growth.
+</p>
+
+<p>
+During my academic journey, I have developed key skills such as problem-solving, teamwork, 
+communication, and adaptability. I have also worked on projects and practical assignments 
+that helped me understand real-world applications of my field.
+</p>
+
+<p>
+I am a quick learner and always eager to take on new challenges. I believe my positive attitude, 
+strong work ethic, and willingness to learn will allow me to contribute effectively to your team.
+</p>
+
+<p>
+I am looking forward to an opportunity where I can enhance my skills and grow while adding value 
+to the organization.
+</p>
+
+<p>
+Thank you for your time and consideration. I would welcome the opportunity to discuss how I can 
+contribute to your organization.
+</p>
+
+<p style="margin-top:15px;">
+Sincerely,<br>
+<b>{{ data.name }}</b>
+</p>
+</div>
+
+</div>
+
+<!-- Buttons -->
+<div class="actions">
+
+<button onclick="window.print()">Print</button>
+<button onclick="window.print()">Download PDF</button>
+
+
+
+</body>
+</html>

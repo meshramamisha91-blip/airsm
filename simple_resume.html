@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Resume</title>
+
+<style>
+
+/* =====================================================
+   SIMPLE RESUME - FINAL SAFE VERSION
+   Exact Design Preserved + Mail PDF Safe
+===================================================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+html,body{
+margin:0;
+padding:0;
+background:#eef2f7;
+}
+
+body{
+padding:20px;
+}
+
+/* Main Resume */
+.resume{
+width:210mm;
+min-height:297mm;
+margin:0 auto;
+background:#ffffff;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 12px 28px rgba(0,0,0,0.08);
+}
+
+/* Safe Text */
+p,h1,h2,h3,div,span,li{
+word-wrap:break-word;
+overflow-wrap:break-word;
+}
+
+/* Header */
+.header{
+background:#111827;
+color:#ffffff;
+padding:32px 36px;
+text-align:center;
+}
+
+.header h1{
+font-size:30px;
+font-weight:700;
+margin-bottom:8px;
+line-height:1.3;
+}
+
+.header p{
+font-size:13px;
+color:#e5e7eb;
+margin:4px 0;
+line-height:1.5;
+}
+
+/* Body */
+.content{
+padding:32px 36px;
+}
+
+/* Section */
+.section{
+margin-bottom:24px;
+page-break-inside:avoid;
+}
+
+.section h2{
+font-size:18px;
+font-weight:700;
+color:#111827;
+margin-bottom:12px;
+padding-bottom:6px;
+border-bottom:2px solid #e5e7eb;
+line-height:1.4;
+}
+
+.section p{
+font-size:14px;
+line-height:1.7;
+color:#374151;
+margin:4px 0;
+}
+
+/* Cards */
+.card{
+background:#f9fafb;
+padding:14px 16px;
+border-radius:8px;
+border-left:4px solid #111827;
+margin-bottom:12px;
+page-break-inside:avoid;
+}
+
+.card:last-child{
+margin-bottom:0;
+}
+
+/* Skills */
+.skill-wrap{
+font-size:0;
+}
+
+.skill{
+display:inline-block;
+background:#111827;
+color:#ffffff;
+padding:8px 14px;
+border-radius:24px;
+font-size:13px;
+margin:0 8px 8px 0;
+vertical-align:top;
+}
+
+/* Two Column */
+.grid{
+width:100%;
+}
+
+.grid-table{
+width:100%;
+border-collapse:collapse;
+table-layout:fixed;
+}
+
+.grid-table td{
+width:50%;
+vertical-align:top;
+padding-right:9px;
+}
+
+.grid-table td:last-child{
+padding-right:0;
+padding-left:9px;
+}
+
+/* List */
+ul{
+padding-left:18px;
+margin-top:6px;
+}
+
+li{
+font-size:14px;
+color:#374151;
+line-height:1.6;
+margin-bottom:5px;
+}
+
+/* Buttons */
+.actions{
+text-align:center;
+padding:0 36px 28px;
+}
+
+button{
+padding:12px 22px;
+margin:5px;
+border:none;
+border-radius:8px;
+background:#111827;
+color:#ffffff;
+font-size:14px;
+font-weight:600;
+cursor:pointer;
+}
+
+button:hover{
+background:#000000;
+}
+
+/* Print / PDF */
+@media print{
+
+.actions{
+display:none !important;
+}
+
+html,body{
+padding:0;
+margin:0;
+background:#ffffff;
+}
+
+.resume{
+width:210mm;
+min-height:auto;
+margin:0 auto;
+box-shadow:none;
+border-radius:0;
+}
+
+.section,
+.card{
+page-break-inside:avoid;
+}
+
+.section,
+.job{
+page-break-inside:avoid;
+}
+
+}
+
+.cover-letter{
+margin-top:30px;
+border-top:2px solid #ccc;
+padding-top:15px;
+}
+
+.cover-letter p{
+font-size:14px;
+line-height:1.6;
+margin-bottom:10px;
+color:#222;
+text-align:justify;
+}
+@media print {
+  .page-break {
+    page-break-before: always;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="resume" id="resume-content">
+
+<!-- Header -->
+<div class="header">
+
+<h1>{{ data.name }}</h1>
+
+{% if data.email or data.phone %}
+<p>
+{{ data.email }}
+{% if data.email and data.phone %} | {% endif %}
+{{ data.phone }}
+</p>
+{% endif %}
+
+{% if data.linkedin or data.github %}
+<p>
+{{ data.linkedin }}
+{% if data.linkedin and data.github %} | {% endif %}
+{{ data.github }}
+</p>
+{% endif %}
+
+</div>
+
+<!-- Body -->
+<div class="content">
+
+<!-- Objective -->
+<div class="section">
+
+<h2>Career Objective</h2>
+
+<p>
+Motivated and enthusiastic student seeking an opportunity to apply academic knowledge,
+technical skills, and creativity in a professional environment while continuously learning and growing.
+</p>
+
+</div>
+
+<!-- Education -->
+<div class="section">
+
+<h2>Education</h2>
+
+{% if data.degree %}
+<div class="card">
+<p><b>Graduation</b></p>
+<p>{{ data.degree }}</p>
+<p>{{ data.college }}</p>
+<p>
+{{ data.year }}
+{% if data.cgpa %}| CGPA: {{ data.cgpa }}{% endif %}
+</p>
+{% if data.education_desc %}
+<p>{{ data.education_desc }}</p>
+{% endif %}
+</div>
+{% endif %}
+
+<div class="grid">
+
+<table class="grid-table">
+<tr>
+
+<td>
+
+{% if data.college12_name %}
+<div class="card">
+<p><b>Higher Secondary (12th)</b></p>
+<p>{{ data.college12_name }}</p>
+<p>
+{{ data.college12_year }}
+{% if data.college12_percent %}| {{ data.college12_percent }}%{% endif %}
+</p>
+</div>
+{% endif %}
+
+</td>
+
+<td>
+
+{% if data.school_name %}
+<div class="card">
+<p><b>Secondary School (10th)</b></p>
+<p>{{ data.school_name }}</p>
+<p>
+{{ data.school_year }}
+{% if data.school_percent %}| {{ data.school_percent }}%{% endif %}
+</p>
+</div>
+{% endif %}
+
+</td>
+
+</tr>
+</table>
+
+</div>
+
+</div>
+
+<!-- Skills -->
+<div class="section">
+
+<h2>Technical Skills</h2>
+
+<div class="skill-wrap">
+
+{% for skill in skills %}
+<div class="skill">{{ skill.name }} - {{ skill.level }}</div>
+{% endfor %}
+
+{% if tools %}
+<div class="skill">{{ tools }}</div>
+{% endif %}
+
+{% if frameworks %}
+<div class="skill">{{ frameworks }}</div>
+{% endif %}
+
+{% if languages %}
+<div class="skill">{{ languages }}</div>
+{% endif %}
+
+</div>
+
+</div>
+
+<!-- Projects -->
+{% if data.projects %}
+<div class="section">
+
+<h2>Academic Projects</h2>
+
+<div class="card">
+<p>{{ data.projects }}</p>
+</div>
+
+</div>
+{% endif %}
+
+<!-- Experience -->
+{% if experiences %}
+<div class="section">
+
+<h2>Internship / Experience</h2>
+
+{% for exp in experiences %}
+<div class="card">
+
+<p><b>{{ exp.role }}</b>{% if exp.company %} - {{ exp.company }}{% endif %}</p>
+
+{% if exp.duration %}
+<p>{{ exp.duration }}</p>
+{% endif %}
+
+{% if exp.responsibilities %}
+<p>{{ exp.responsibilities }}</p>
+{% endif %}
+
+{% if exp.achievements %}
+<p><b>Achievements:</b> {{ exp.achievements }}</p>
+{% endif %}
+
+</div>
+{% endfor %}
+
+</div>
+{% endif %}
+
+<!-- Certifications -->
+{% if certifications %}
+<div class="section">
+
+<h2>Certifications</h2>
+
+<div class="card">
+<p>{{ certifications }}</p>
+</div>
+
+</div>
+{% endif %}
+<!-- Declaration -->
+<div class="section">
+
+<h2>Declaration</h2>
+
+<p>
+I hereby declare that the above information is true and correct...
+</p>
+
+</div>
+
+<!-- PAGE BREAK -->
+<div class="page-break"></div>
+
+<div class="section cover-letter">
+
+<h2>Cover Letter</h2>
+
+<p><b>Dear Hiring Manager,</b></p>
+
+<p>
+I am writing to express my interest in an opportunity within your esteemed organization. 
+I am a motivated and dedicated fresher with a strong academic background and a passion 
+for learning and professional growth.
+</p>
+
+<p>
+During my academic journey, I have developed key skills such as problem-solving, teamwork, 
+communication, and adaptability. I have also worked on projects and practical assignments 
+that helped me understand real-world applications of my field.
+</p>
+
+<p>
+I am a quick learner and always eager to take on new challenges. I believe my positive attitude, 
+strong work ethic, and willingness to learn will allow me to contribute effectively to your team.
+</p>
+
+<p>
+I am looking forward to an opportunity where I can enhance my skills and grow while adding value 
+to the organization.
+</p>
+
+<p>
+Thank you for your time and consideration. I would welcome the opportunity to discuss how I can 
+contribute to your organization.
+</p>
+
+<p style="margin-top:15px;">
+Sincerely,<br>
+<b>{{ data.name }}</b>
+</p>
+</div>
+</div>
+
+<!-- Buttons -->
+<div class="actions">
+
+<button onclick="window.print()">Print</button>
+<button onclick="window.print()">Download PDF</button>
+
+</body>
+</html>
